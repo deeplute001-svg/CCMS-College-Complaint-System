@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Login · CCMS{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <div class="logo-circle">CC</div><h1>Welcome to CCMS</h1>
+  <p class="muted">College Student Complaint Management</p>
+  <form method="post">
+    <label>Email address</label><input type="email" name="email" required autocomplete="username" placeholder="you@college.edu">
+    <label>Password</label><input type="password" name="password" required autocomplete="current-password" placeholder="Enter password">
+    <button class="btn full">Login</button>
+  </form>
+  <p class="auth-foot">New student? <a href="{{ url_for('register') }}">Create an account</a></p>
+  <div class="demo-note"><b>First-run admin</b><br>admin@college.local<br>Admin@123</div>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Track Complaint · CCMS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">STUDENT PORTAL</p><h1>Track Complaint</h1><p class="muted">Enter the tracking ID generated when you submitted your complaint.</p></div></div>
+<form class="panel searchbar" method="post"><input name="tracking_id" required placeholder="CCMS-YYMMDD-XXXXXX"><button class="btn">Track</button></form>
+{% if result %}<div class="panel track-result"><small>Tracking ID</small><h2>{{ result.tracking_id }}</h2><h3>{{ result.title }}</h3><p><span class="status {{ result.status|lower|replace(' ','-') }}">{{ result.status }}</span></p><p>Priority: <b>{{ result.priority }}</b></p><p>Last updated: {{ result.updated_at }}</p></div>{% endif %}
+{% endblock %}

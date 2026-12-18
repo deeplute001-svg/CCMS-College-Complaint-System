@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Students · CCMS{% endblock %}
+{% block content %}<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Registered Students</h1></div></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Roll No.</th><th>Email</th><th>Department</th><th>Registered</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.roll_no }}</td><td>{{ r.email }}</td><td>{{ r.department }}</td><td>{{ r.created_at }}</td></tr>{% else %}<tr><td colspan="5">No students registered.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

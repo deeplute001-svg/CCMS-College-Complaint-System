@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Reports · CCMS{% endblock %}
+{% block content %}<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Reports & Analytics</h1></div><a class="btn" href="{{ url_for('export_csv') }}">Export CSV</a></div>
+<div class="stat"><span>Total complaints</span><strong>{{ total }}</strong></div>
+<div class="report-grid"><section class="panel"><h2>Status summary</h2>{% for r in statuses %}<div class="report-row"><span>{{ r.status }}</span><b>{{ r.n }}</b></div>{% else %}<p class="muted">No data yet.</p>{% endfor %}</section>
+<section class="panel"><h2>Category summary</h2>{% for r in categories %}<div class="report-row"><span>{{ r.category }}</span><b>{{ r.n }}</b></div>{% else %}<p class="muted">No data yet.</p>{% endfor %}</section></div>{% endblock %}

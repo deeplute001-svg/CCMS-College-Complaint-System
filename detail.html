@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}{{ row.tracking_id }} · CCMS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">COMPLAINT DETAILS</p><h1>{{ row.title }}</h1><p class="muted">{{ row.tracking_id }}</p></div><span class="status {{ row.status|lower|replace(' ','-') }}">{{ row.status }}</span></div>
+<div class="panel">
+  <div class="detail-grid">
+    <div><small>Student</small><b>{{ 'Hidden (anonymous display)' if row.anonymous and session.get('role')=='admin' else row.student_name }}</b></div>
+    <div><small>Category</small><b>{{ row.category }}</b></div>
+    <div><small>Department / Location</small><b>{{ row.department }}</b></div>
+    <div><small>Priority</small><b>{{ row.priority }}</b></div>
+    <div><small>Created</small><b>{{ row.created_at }}</b></div>
+    <div><small>Last updated</small><b>{{ row.updated_at }}</b></div>
+    {% if row.assigned_to %}<div><small>Assigned to</small><b>{{ row.assigned_to }}</b></div>{% endif %}
+  </div>
+  <hr><h3>Description</h3><p class="description">{{ row.description }}</p>
+  {% if row.attachment %}<a class="btn secondary" target="_blank" href="{{ url_for('uploaded_file', filename=row.attachment) }}">Open attachment</a>{% endif %}
+  {% if row.admin_note %}<div class="note"><b>Admin note</b><p>{{ row.admin_note }}</p></div>{% endif %}
+</div>
+{% if session.get('role') == 'admin' %}
+<form class="panel form-grid" method="post" action="{{ url_for('update_complaint', cid=row.id) }}">
+  <div class="full-field"><h2>Admin controls</h2></div>
+  <div class="field"><label>Status</label><select name="status">{% for s in STATUSES %}<option {% if row.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Priority</label><select name="priority">{% for p in PRIORITIES %}<option {% if row.priority==p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></div>
+  <div class="field full-field"><label>Assigned staff / department</label><input name="assigned_to" value="{{ row.assigned_to or '' }}"></div>
+  <div class="field full-field"><label>Admin note</label><textarea name="admin_note" rows="3">{{ row.admin_note or '' }}</textarea></div>
+  <div class="full-field"><button class="btn">Save Changes</button></div>
+</form>
+{% endif %}
+<section class="panel">
+  <h2>Follow-up / Discussion</h2>
+  {% for m in messages %}<div class="message"><b>{{ m.name }} <small>({{ m.role }}) · {{ m.created_at }}</small></b><p>{{ m.message }}</p></div>{% else %}<p class="muted">No messages yet.</p>{% endfor %}
+  <form method="post" class="message-form"><textarea name="message" rows="3" required placeholder="Write a follow-up message..."></textarea><button class="btn">Send Message</button></form>
+</section>
+{% endblock %}

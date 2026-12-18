@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Dashboard · CCMS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">{{ session.get('role')|upper }} PORTAL</p><h1>Dashboard</h1><p class="muted">Welcome, {{ session.get('name') }}.</p></div></div>
+<div class="stats">
+  <div class="stat"><span>Total Complaints</span><strong>{{ total }}</strong></div>
+  {% for s in STATUSES %}<div class="stat"><span>{{ s }}</span><strong>{{ counts.get(s, 0) }}</strong></div>{% endfor %}
+</div>
+<div class="section-head"><h2>Quick actions</h2></div>
+<div class="action-grid">
+{% if session.get('role') == 'student' %}
+  <a class="action-card" href="{{ url_for('new_complaint') }}"><b>＋ Submit a complaint</b><small>Report a campus issue</small></a>
+  <a class="action-card" href="{{ url_for('my_complaints') }}"><b>▤ My complaints</b><small>Review your submitted complaints</small></a>
+  <a class="action-card" href="{{ url_for('track') }}"><b>⌕ Track complaint</b><small>Check progress using tracking ID</small></a>
+{% else %}
+  <a class="action-card" href="{{ url_for('all_complaints') }}"><b>▤ Manage complaints</b><small>Review and update reports</small></a>
+  <a class="action-card" href="{{ url_for('students') }}"><b>♙ Students</b><small>View registered students</small></a>
+  <a class="action-card" href="{{ url_for('reports') }}"><b>▥ Reports</b><small>View analytics and export CSV</small></a>
+{% endif %}
+</div>
+<div class="section-head"><h2>Recent complaints</h2><a href="{{ url_for('my_complaints') if session.get('role')=='student' else url_for('all_complaints') }}">View all</a></div>
+{% if recent %}<div class="table-wrap"><table><thead><tr><th>Tracking ID</th><th>Title</th>{% if session.get('role')=='admin' %}<th>Student</th>{% endif %}<th>Priority</th><th>Status</th></tr></thead><tbody>
+{% for r in recent %}<tr><td><a href="{{ url_for('complaint_detail', cid=r.id) }}">{{ r.tracking_id }}</a></td><td>{{ r.title }}</td>{% if session.get('role')=='admin' %}<td>{{ 'Anonymous' if r.anonymous else r.student_name }}</td>{% endif %}<td>{{ r.priority }}</td><td><span class="status {{ r.status|lower|replace(' ','-') }}">{{ r.status }}</span></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">No complaints have been submitted yet.</div>{% endif %}
+{% endblock %}

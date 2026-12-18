@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}New Complaint · CCMS{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">STUDENT PORTAL</p><h1>Submit Complaint</h1><p class="muted">Describe the issue clearly. Attach one supporting image or PDF if needed.</p></div></div>
+<form class="panel form-grid" method="post" enctype="multipart/form-data">
+  <div class="field full-field"><label>Complaint title</label><input name="title" maxlength="150" required placeholder="Short complaint title"></div>
+  <div class="field"><label>Category</label><select name="category">{% for v in CATEGORIES %}<option>{{ v }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Department / Location</label><select name="department">{% for v in DEPARTMENTS %}<option>{{ v }}</option>{% endfor %}</select></div>
+  <div class="field"><label>Priority</label><select name="priority">{% for v in PRIORITIES %}<option {% if v=='Medium' %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+  <div class="field full-field"><label>Description</label><textarea name="description" rows="6" required placeholder="Explain the issue, location and relevant details..."></textarea></div>
+  <div class="field full-field"><label class="check"><input type="checkbox" name="anonymous"> Hide my name in general complaint lists and reports</label><small class="muted">Your identity remains available to authorized system processing.</small></div>
+  <div class="field full-field"><label>Attachment (PNG, JPG, PDF · max 8 MB)</label><input type="file" name="attachment" accept=".png,.jpg,.jpeg,.pdf"></div>
+  <div class="full-field"><button class="btn">Submit Complaint</button></div>
+</form>
+{% endblock %}
